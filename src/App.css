@@ -1,5 +1,26 @@
 
-/* NAVIGATION */
+/* ========================================
+   GLOBAL
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
 .site-header {
   position: sticky;
   top: 18px;
@@ -12,7 +33,7 @@
 .navbar {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 15px 22px;
+  padding: 14px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -51,26 +72,46 @@
 }
 
 .nav-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: #fff;
-  text-decoration: none;
-  font-size: 13px;
-  padding: 10px 17px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.35);
   border-radius: 30px;
+  padding: 11px 19px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-contact:hover {
+  background: #8b5cf6;
+  border-color: #8b5cf6;
+  transform: translateY(-2px);
 }
 
 .nav-contact span {
-  color: #a78bfa;
-  margin-left: 5px;
+  color: #c4b5fd;
+  transition: transform 0.3s ease;
 }
 
-/* HERO SECTION */
+.nav-contact:hover span {
+  color: #fff;
+  transform: translate(3px, -3px);
+}
+
+/* ========================================
+   HERO / HOMEPAGE
+======================================== */
+
 .hero {
   position: relative;
   max-width: 1000px;
-  min-height: 650px;
+  min-height: calc(100svh - 110px);
   margin: 0 auto;
-  padding: 150px 30px 120px;
+  padding: 40px 30px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -83,7 +124,7 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 3px;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
 .hero h1 {
@@ -92,6 +133,7 @@
   font-weight: 800;
   letter-spacing: -3px;
   max-width: 900px;
+  margin: 0;
 }
 
 .hero h1 span {
@@ -100,17 +142,17 @@
 
 .hero-description {
   max-width: 620px;
-  margin-top: 28px;
+  margin-top: 20px;
   color: #a1a1aa;
   font-size: 16px;
-  line-height: 1.9;
+  line-height: 1.8;
 }
 
 .hero-buttons {
   display: flex;
   justify-content: center;
   gap: 15px;
-  margin-top: 35px;
+  margin-top: 28px;
   flex-wrap: wrap;
 }
 
@@ -122,7 +164,7 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .primary-btn {
@@ -145,13 +187,40 @@
   color: #a78bfa;
 }
 
-/* ABOUT SECTION */
+/* ========================================
+   SHARED SECTION LABELS
+======================================== */
+
+.section-label {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
 
 .about {
   max-width: 1000px;
   margin: 0 auto;
   padding: 100px 30px;
   border-top: 1px solid #252333;
+}
+
+.about h2,
+.building h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin-bottom: 30px;
+}
+
+.about h2 span,
+.building h2 span {
+  color: #a78bfa;
 }
 
 .about-content {
@@ -168,27 +237,6 @@
   line-height: 1.9;
 }
 
-.section-label {
-  color: #a78bfa;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 22px;
-}
-
-.about h2,
-.building h2 {
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 1.2;
-  letter-spacing: -1.5px;
-  margin-bottom: 30px;
-}
-
-.about h2 span,
-.building h2 span {
-  color: #a78bfa;
-}
-
 .about-description {
   max-width: 720px;
   color: #a1a1aa;
@@ -197,7 +245,56 @@
   margin-bottom: 18px;
 }
 
-/* PROJECTS SECTION */
+/* ABOUT FOCUS CARDS */
+
+.about-focus {
+  margin-top: 90px;
+}
+
+.about-focus > .section-label {
+  margin-bottom: 28px;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.focus-card {
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.focus-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(160, 120, 255, 0.5);
+}
+
+.focus-card span {
+  color: #a78bfa;
+  font-size: 13px;
+}
+
+.focus-card h3 {
+  margin: 22px 0 12px;
+  color: #fff;
+  font-size: 19px;
+}
+
+.focus-card p {
+  color: #a8a8b8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   PROJECTS SECTION
+======================================== */
+
 .building {
   max-width: 1000px;
   margin: 0 auto;
@@ -241,6 +338,16 @@
   margin-bottom: 15px;
 }
 
+.project-card h3 a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-card h3 a:hover {
+  color: #a78bfa;
+}
+
 .project-card > p:not(.project-status) {
   color: #a1a1aa;
   font-size: 14px;
@@ -262,51 +369,10 @@
   font-size: 11px;
 }
 
-/* RESPONSIVE LAYOUT */
-@media (max-width: 800px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+/* ========================================
+   JOURNEY SECTION
+======================================== */
 
-@media (max-width: 650px) {
-  .nav-links {
-    gap: 12px;
-  }
-
-  .nav-links a {
-    font-size: 11px;
-  }
-
-  .nav-contact {
-    display: none;
-  }
-
-  .navbar {
-    padding: 14px 17px;
-  }
-
-  .hero {
-    min-height: 550px;
-    padding: 100px 20px 80px;
-  }
-
-  .hero h1 {
-    letter-spacing: -1.5px;
-  }
-}
-
-@media (max-width: 550px) {
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about,
-  .building {
-    padding: 75px 20px;
-  }
-}
-/* JOURNEY SECTION */
 .journey {
   max-width: 1000px;
   margin: 0 auto;
@@ -364,36 +430,14 @@
   font-weight: 700;
 }
 
-@media (max-width: 800px) {
-  .journey-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 550px) {
-  .journey-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .journey {
-    padding: 75px 20px;
-  }
-}
-
-.project-card h3 a {
-  color: #ffffff;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.project-card h3 a:hover {
-  color: #a78bfa;
-}
+/* ========================================
+   PROJECT CASE STUDY PAGES
+======================================== */
 
 .project-detail {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 120px 30px;
+  padding: 100px 30px;
 }
 
 .project-detail h1 {
@@ -429,61 +473,141 @@
   line-height: 1.9;
 }
 
+/* ========================================
+   CONTACT PAGE
+======================================== */
 
-.about-focus {
-  margin-top: 90px;
+.contact-page {
+  max-width: 1000px;
+  min-height: calc(100svh - 110px);
+  margin: 0 auto;
+  padding: 70px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-.about-focus > .section-label {
-  margin-bottom: 28px;
+.contact-page h1 {
+  font-size: clamp(40px, 7vw, 70px);
+  line-height: 1.2;
+  margin-bottom: 25px;
 }
 
-.focus-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.focus-card {
-  padding: 28px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.focus-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(160, 120, 255, 0.5);
-}
-
-.focus-card span {
+.contact-page h1 span {
   color: #a78bfa;
+}
+
+.contact-intro {
+  max-width: 620px;
+  color: #a1a1aa;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 30px;
+  color: #c4b5fd;
+  font-size: 18px;
+  text-decoration: none;
+  border-bottom: 1px solid #8b5cf6;
+  padding-bottom: 7px;
+}
+
+.contact-note {
+  margin-top: 25px;
+  color: #888899;
   font-size: 13px;
 }
 
-.focus-card h3 {
-  margin: 22px 0 12px;
-  color: #fff;
-  font-size: 19px;
-}
+/* ========================================
+   RESPONSIVE LAYOUT
+======================================== */
 
-.focus-card p {
-  color: #a8a8b8;
-  font-size: 14px;
-  line-height: 1.8;
-}
+@media (max-width: 800px) {
+  .project-grid,
+  .journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-@media (max-width: 768px) {
   .focus-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    padding: 0 12px;
+  }
+
+  .navbar {
+    padding: 13px 15px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .nav-contact {
+    display: none;
+  }
+
+  .hero {
+    min-height: calc(100svh - 100px);
+    padding: 40px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9vw, 55px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    gap: 12px;
+  }
+
+  .about,
+  .building,
+  .journey {
+    padding: 75px 20px;
   }
 
   .about-focus {
     margin-top: 60px;
   }
 
-  .focus-card {
+  .project-detail {
+    padding: 80px 20px;
+  }
+
+  .contact-page {
+    min-height: calc(100svh - 100px);
+    padding: 55px 20px;
+  }
+}
+
+@media (max-width: 550px) {
+  .project-grid,
+  .journey-grid,
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card,
+  .journey-card {
     padding: 24px;
+  }
+
+  .about-content p {
+    font-size: 15px;
   }
 }

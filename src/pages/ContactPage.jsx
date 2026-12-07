@@ -5,19 +5,27 @@ function ContactPage() {
       <p className="section-label">GET IN TOUCH</p>
 
       <h1>
-        Let's build something
+        Have an idea?
         <br />
-        <span>meaningful together.</span>
+        <span>Let's build something.</span>
       </h1>
 
-      <p>
-        Have a project, opportunity, or idea?
-        I'd love to hear from you.
+      <p className="contact-intro">
+        I'm always open to connecting with people,
+        discussing ideas, exploring opportunities,
+        and learning from others in technology.
       </p>
 
-      <a href="mailto:chrisikwom@gmail.com">
-        Send me an email ↗
+      <a
+        href="mailto:chrisikwom@gmail.com"
+        className="contact-email"
+      >
+        chrisikwom@gmail.com ↗
       </a>
+
+      <p className="contact-note">
+        Open to opportunities, collaboration, and meaningful conversations.
+      </p>
     </section>
   );
 }

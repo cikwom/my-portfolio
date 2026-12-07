@@ -17,7 +17,7 @@ function Navbar() {
         </div>
 
         <Link to="/contact" className="nav-contact">
-          Let's talk <span>↗</span>
+          Let's connect <span>↗</span>
         </Link>
       </nav>
     </header>
